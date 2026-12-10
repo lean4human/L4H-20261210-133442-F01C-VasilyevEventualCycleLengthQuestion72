@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-133442-F01C-VasilyevEventualCycleLengthQuestion72",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is there a positive integer $L$ such that for every integer $\\ell\\ge L$ there are a set $S\\subseteq P$ and a point $x\\in P$ whose least positive period under $T_S$ is $\\ell$? The set $S$ and the point $x$ may depend on $\\ell$.",
+          "title": "Do all sufficiently large cycle lengths occur? (Vasilyev’s Question 7.2)",
+          "value": "Theorem 4.1(b)–(c) implies that realizable cycle lengths are unbounded, and Table 4.1 determines which lengths occur through 30. This question asks whether the set of missing positive lengths is finite. By Proposition 2.3(a), it also asks whether the up-down graph has a simple directed cycle of every sufficiently large length."
+        },
+        "zh": {
+          "statement": "是否存在正整数 $L$，使得对每个整数 $\\ell\\ge L$，都存在集合 $S\\subseteq P$ 和点 $x\\in P$，使 $x$ 在 $T_S$ 下的最小正周期为 $\\ell$？集合 $S$ 和点 $x$ 均可依赖于 $\\ell$。",
+          "title": "每个充分大的周期长度都能实现吗？（瓦西里耶夫问题 7.2）",
+          "value": "定理 4.1(b)–(c) 蕴含可实现的周期长度无界，表 4.1 确定了长度至 30 的实现情况。本题问缺失的正整数长度是否只有有限多个。由命题 2.3(a)，这也等价于问上升–下降图是否对每个充分大的长度都有相应的简单有向环。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Oleg Vasilyev"
+        ],
+        "locator": "§7, Question 7.2 under “Cycles,” printed and PDF p. 32. The clause “Is every large ℓ a cycle length”.",
+        "path": "README.md",
+        "prior_credit": "Oleg Vasilyev posed Question 7.2 and established the graph correspondence in Proposition 2.3(a). Theorem 4.1(b)–(c) implies unboundedness of realizable lengths. Table 4.1 gives the exact realizable lengths in the range 1 through 30.",
+        "revision": "44ed4cb88e3f9e2f3714b6410c0c5a8b54ee5c75",
+        "sha256": "7feac064233aeaede22677e5fa9e1f63c04153349ba98a8d47a2a5fcac31ab8d"
+      },
+      "state": "preparing",
+      "target_digest": "4e9f5c3b1b3361f6447f7e88095ccc163bc1da7c38702f5f4eddf31da37d5b5b"
+    }
+  }
 }

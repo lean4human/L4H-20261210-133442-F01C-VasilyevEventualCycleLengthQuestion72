@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P=\\{1,2,3,\\ldots\\}$.",
+      "id": "positive-integers",
+      "lean_fragment": "def VasilyevQuestion72.P : Set ℕ := {x | 0 < x}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nU(x)=\\left\\lceil\\frac{3x}{2}\\right\\rceil,\\qquad D(x)=\\left\\lceil\\frac{x}{2}\\right\\rceil.\n$$",
+      "id": "up-and-down",
+      "lean_fragment": "def VasilyevQuestion72.U (x : ℕ) : ℕ := (3 * x + 1) / 2\n\n/-- The down step, given by the ceiling of half of the input. -/\ndef VasilyevQuestion72.D (x : ℕ) : ℕ := (x + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nT_S(x)=\n\\begin{cases}\nU(x) & x\\in S,\\\\\nD(x) & x\\notin S.\n\\end{cases}\n$$",
+      "id": "selection-by-membership",
+      "lean_fragment": "noncomputable def VasilyevQuestion72.T (S : Set ℕ) (x : ℕ) : ℕ := by\n  classical\n  exact if x ∈ S then VasilyevQuestion72.U x else VasilyevQuestion72.D x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $T_S^k$ for the $k$-fold iterate, with $T_S^0$ the identity.",
+      "id": "function-iteration",
+      "lean_fragment": "(VasilyevQuestion72.T S)^[ℓ] x = x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a positive integer $L$ such that for every integer $\\ell\\ge L$",
+      "id": "uniform-threshold",
+      "lean_fragment": "∃ L : ℕ, 0 < L ∧\n    ∀ ℓ : ℕ, L ≤ ℓ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there are a set $S\\subseteq P$ and a point $x\\in P$ whose least positive period under $T_S$ is $\\ell$? The set $S$ and the point $x$ may depend on $\\ell$.",
+      "id": "length-dependent-witnesses",
+      "lean_fragment": "∀ ℓ : ℕ, L ≤ ℓ →\n      ∃ S : Set ℕ, S ⊆ VasilyevQuestion72.P ∧\n        ∃ x : ℕ, x ∈ VasilyevQuestion72.P ∧\n          (VasilyevQuestion72.T S)^[ℓ] x = x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer $\\ell$ is the least positive period of $x\\in P$ precisely when the following conditions hold.\n$$\nT_S^\\ell(x)=x,\\qquad\n\\forall k\\in P,\\ \\bigl(k<\\ell\\ \\Longrightarrow\\ T_S^k(x)\\ne x\\bigr).\n$$",
+      "id": "least-positive-period",
+      "lean_fragment": "(VasilyevQuestion72.T S)^[ℓ] x = x ∧\n          ∀ k : ℕ, 0 < k → k < ℓ → (VasilyevQuestion72.T S)^[k] x ≠ x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-44ed4cb88e3f9e2f3714b6410c0c5a8b54ee5c75",
+  "reading": {
+    "en": {
+      "contribution": "The formalization fixes the eventual-coverage clause of Question 7.2 as a single positive proposition. It spells out the common threshold and the per-length witnesses with their least positive period.",
+      "credit": "Oleg Vasilyev posed the question in arXiv:2611.20344v2 on p. 32 and proved the graph correspondence and the partial results cited in the source.",
+      "motivation": "Theorem 4.1 shows that the set of realizable cycle lengths is unbounded. Table 4.1 identifies the lengths through 30. Question 7.2 asks whether only finitely many positive lengths are missing.",
+      "statement": "Is there a positive integer $L$ such that for every integer $\\ell\\ge L$ there are a set $S\\subseteq P$ and a point $x\\in P$ whose least positive period under $T_S$ is $\\ell$? The set $S$ and the point $x$ may depend on $\\ell$.",
+      "title": "Do all sufficiently large cycle lengths occur? (Vasilyev’s Question 7.2)"
+    },
+    "zh": {
+      "contribution": "将第 7.2 问的最终全覆盖子问固定为一个正向命题，明确统一阈值，以及每个长度各自可选的集合、正起点和最小正周期条件。",
+      "credit": "Oleg Vasilyev 在 arXiv:2611.20344v2 第 32 页提出此问，并在同文给出环的图对应及所引部分结果。",
+      "motivation": "定理 4.1 蕴含可实现的周期长度无界，表 4.1 列出截至 30 的实现情况。第 7.2 问的这一子问追问缺失的正整数长度是否只有有限多个。",
+      "statement": "是否存在正整数 $L$，使得对每个整数 $\\ell\\ge L$，都存在集合 $S\\subseteq P$ 和点 $x\\in P$，使 $x$ 在 $T_S$ 下的最小正周期为 $\\ell$？集合 $S$ 和点 $x$ 均可依赖于 $\\ell$。",
+      "title": "每个充分大的周期长度都能实现吗？（瓦西里耶夫问题 7.2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-133442-F01C-VasilyevEventualCycleLengthQuestion72",
+  "review_scope": {
+    "boundary_cases": "Length equal to L is included. A fixed point is a simple cycle of length 1, and the comparison over earlier positive periods then has an empty range. Length 30 is missing by Table 4.1.",
+    "correspondence": {
+      "conclusion": "For each tested length there is a map and starting point with a return exactly at that least positive time.",
+      "correspondence": "Lean natural division implements the ceilings, and the steps preserve positivity. The return equality with all earlier positive returns excluded is equivalent to witnessing a simple directed cycle of the prescribed length.",
+      "definitions": "Use the positive integers from p. 1, both ceilings and the membership rule from Definition 1.1 on p. 2, and the cycle convention from §§2.2–2.3 on p. 7.",
+      "hypotheses": "The threshold is positive, S is any subset of the positive integers, the start is positive, and every length at least the threshold is tested.",
+      "reviewer": "site-review-NyxZG3W5nLSu64s5Ih4ltQ6SyV7GCLION5XxNl-uds0",
+      "scope": "The target covers the eventual-coverage clause. The length classification and the growth of the cycle count are separate questions in the same paragraph. Question 7.3 has its own target.",
+      "source_statement": "In §7, Question 7.2 on p. 32 of arXiv:2611.20344v2, the selected clause is “Is every large ℓ a cycle length”."
+    },
+    "dependencies": "Definition 1.1 and Proposition 2.3(a) supply the source interpretation. The Lean target uses Mathlib function iteration and natural-number arithmetic. Theorem 4.1 and Table 4.1 give partial background.",
+    "domains": "The manuscript domain P is the positive naturals. Lean uses ambient ℕ with positivity constraints on S and x and a positive threshold. The same step rule applies along the entire positive orbit.",
+    "nonvacuity": "The range above any positive threshold is infinite and contains its endpoint. The cycles at 1 for S = ∅ and at 1, 2 for S = {1} give examples of the orbit predicate.",
+    "preparer": "site-publication-44ed4cb88e3f9e2f3714b6410c0c5a8b54ee5c75",
+    "reviewer": "site-review-NyxZG3W5nLSu64s5Ih4ltQ6SyV7GCLION5XxNl-uds0",
+    "source_sha256": "7feac064233aeaede22677e5fa9e1f63c04153349ba98a8d47a2a5fcac31ab8d",
+    "target_digest": "4e9f5c3b1b3361f6447f7e88095ccc163bc1da7c38702f5f4eddf31da37d5b5b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oleg Vasilyev"
+    ],
+    "locator": "§7, Question 7.2 under “Cycles,” printed and PDF p. 32. The clause “Is every large ℓ a cycle length”.",
+    "path": "README.md",
+    "prior_credit": "Oleg Vasilyev posed Question 7.2 and established the graph correspondence in Proposition 2.3(a). Theorem 4.1(b)–(c) implies unboundedness of realizable lengths. Table 4.1 gives the exact realizable lengths in the range 1 through 30.",
+    "revision": "44ed4cb88e3f9e2f3714b6410c0c5a8b54ee5c75",
+    "sha256": "7feac064233aeaede22677e5fa9e1f63c04153349ba98a8d47a2a5fcac31ab8d"
+  },
+  "source_digest": "7feac064233aeaede22677e5fa9e1f63c04153349ba98a8d47a2a5fcac31ab8d",
+  "sources": {
+    "README.md": {
+      "sha256": "7feac064233aeaede22677e5fa9e1f63c04153349ba98a8d47a2a5fcac31ab8d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Dynamics.PeriodicPts.Defs\n\nopen scoped Function\n\n/-- The positive integers of Definition 1.1. -/\ndef VasilyevQuestion72.P : Set ℕ := {x | 0 < x}\n\n/-- The up step, given by the ceiling of three halves of the input. -/\ndef VasilyevQuestion72.U (x : ℕ) : ℕ := (3 * x + 1) / 2\n\n/-- The down step, given by the ceiling of half of the input. -/\ndef VasilyevQuestion72.D (x : ℕ) : ℕ := (x + 1) / 2\n\n/-- The map from Definition 1.1, evaluated on the positive integers. -/\nnoncomputable def VasilyevQuestion72.T (S : Set ℕ) (x : ℕ) : ℕ := by\n  classical\n  exact if x ∈ S then VasilyevQuestion72.U x else VasilyevQuestion72.D x\n\n/-- Every sufficiently large length is a least positive period for some choice of S. -/\ndef wishpool_target_prop : Prop :=\n  ∃ L : ℕ, 0 < L ∧\n    ∀ ℓ : ℕ, L ≤ ℓ →\n      ∃ S : Set ℕ, S ⊆ VasilyevQuestion72.P ∧\n        ∃ x : ℕ, x ∈ VasilyevQuestion72.P ∧\n          (VasilyevQuestion72.T S)^[ℓ] x = x ∧\n          ∀ k : ℕ, 0 < k → k < ℓ → (VasilyevQuestion72.T S)^[k] x ≠ x\n",
+    "state": "preparing",
+    "target_digest": "4e9f5c3b1b3361f6447f7e88095ccc163bc1da7c38702f5f4eddf31da37d5b5b"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The value 1 belongs to P and the ambient natural 0 is excluded from starts and from S. The earlier-return condition separately requires positive k.",
+      "clause": "positive-integers",
+      "conclusion": "All witnesses correspond to positive integers by restriction from the Lean carrier ℕ, and each manuscript witness embeds into that carrier.",
+      "definitions": "The manuscript set P consists of 1, 2, 3 and so on. The predicate 0 < x on Lean naturals picks out exactly those elements.",
+      "dependencies": "This clause uses only natural-number order and membership in the set defined by positivity. The two step definitions keep positive inputs in P.",
+      "hypotheses": "The main proposition requires S to be a subset of P and x to belong to P. A positive threshold also makes every tested length positive.",
+      "nonvacuity": "The domain contains 1 and admits the empty set as a choice of S. The paper gives D(1) = 1 as a concrete orbit in the domain.",
+      "quantifiers": "The same positive-integer domain is used for each starting point and every possible member of S.",
+      "scope_and_credit": "The domain is stated at the end of p. 1 of Vasilyev’s arXiv v2 and used in Definition 1.1 on p. 2. P is the manuscript name for that domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When x is even both terms give the respective exact halves. When x is odd the added 1 gives the rounded-up halves. At x = 1 the values are U(1) = 2 and D(1) = 1.",
+      "clause": "up-and-down",
+      "conclusion": "The Lean definitions give exactly the specified rounded values at every positive integer, so they preserve both the upward and the downward edge at each vertex.",
+      "definitions": "For any natural m the numerical value of ceil(m/2) is (m+1)/2 in Lean natural division. Use m = 3*x for U and m = x for D.",
+      "dependencies": "The correspondence uses the even and odd cases of ordinary natural division by two. The target imports no external assertion about the length spectrum.",
+      "hypotheses": "The manuscript types U and D as maps from P to P. Positive arguments stay positive because x+1 and 3*x+1 are at least 2.",
+      "nonvacuity": "The definitions give U(2) = 3 and D(2) = 1, with a positive output in both cases. They also give a genuine fixed point for the down step at 1.",
+      "quantifiers": "The formulas apply to every positive input x, with the same two step functions used for every choice of the set S.",
+      "scope_and_credit": "Vasilyev supplies both ceiling maps in Definition 1.1 and spells out their parity formulas on p. 2. The Lean expressions use natural division to encode those formulas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The choices S = ∅ and S = P produce the all-down and all-up maps on positive inputs. At 1 the down branch remains at 1 and the up branch sends it to 2.",
+      "clause": "selection-by-membership",
+      "conclusion": "Each fixed witness S defines a single deterministic positive orbit rule as in equation (1.1). All its positive iterates agree with those of the manuscript map.",
+      "definitions": "The two branches of T_S select U(x) under x ∈ S and D(x) under x ∉ S. The conditional in Lean has that same branch order.",
+      "dependencies": "Classical decidability allows the conditional for arbitrary sets. Both branches use only the U and D definitions from the previous row.",
+      "hypotheses": "The target requires S ⊆ P and starts in P. Closure of the branches under positivity makes the ambient extension irrelevant to the source orbit.",
+      "nonvacuity": "The empty set gives the documented fixed point at 1. Taking S = {1} gives the orbit 1 to 2 to 1 and exercises both branches on positive inputs.",
+      "quantifiers": "For each S contained in P, the rule chooses a step at each x in P and continues to use that same choice on later visits.",
+      "scope_and_credit": "The membership rule belongs to Vasilyev’s Definition 1.1, equation (1.1), on p. 2. Here S contains actual visited integers as specified in Remark 1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the iterate is the identity. The least-positive-period condition quantifies only over positive candidate returns, so the identity causes no obstruction.",
+      "clause": "function-iteration",
+      "conclusion": "The Lean iterates produce the manuscript values at every step, with the zero-fold iterate at x equal to x and each successor step given by T_S.",
+      "definitions": "The manuscript T_S^k is composition of T_S with itself k times. Lean notation (VasilyevQuestion72.T S)^[k] denotes the same function iterate.",
+      "dependencies": "The function-iteration notation is in the open Function scope. Positivity of every orbit value follows inductively from the step rules.",
+      "hypotheses": "The orbit starts at a positive point and each branch keeps its value positive. The same S is used in the return condition and all earlier tests.",
+      "nonvacuity": "Taking S = {1} and x = 1 gives the consecutive values 1, 2 and 1 at indices 0, 1 and 2. This illustrates both the initial value and repetition.",
+      "quantifiers": "The iterate uses one fixed map T_S at all steps, starting from x, for the nonnegative iterate index k.",
+      "scope_and_credit": "Vasilyev describes the map’s orbits on p. 2. The manuscript makes its iterate convention explicit and the target uses Mathlib function iteration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Because the range includes ℓ = L and all larger naturals, it is always inhabited. Table 4.1 omits length 30, so a valid positive threshold would be at least 31.",
+      "clause": "uniform-threshold",
+      "conclusion": "The positive proposition asserts coverage of every specified length at or above a single common L, including when the length is exactly L.",
+      "definitions": "Both L and ℓ count orbit steps. The threshold is positive and the tested lengths are exactly the integers at or above that threshold.",
+      "dependencies": "Proposition 2.3(a) permits the same quantifier over simple directed cycle lengths in G by specializing the family to all subsets of P.",
+      "hypotheses": "Lean states 0 < L and L ≤ ℓ over naturals. Transitivity gives 0 < ℓ, making this the same range as the manuscript’s integers ℓ ≥ L.",
+      "nonvacuity": "For any proposed positive L the tested range contains L. Verifying one realized length above each proposed bound would establish unboundedness alone.",
+      "quantifiers": "An existential L precedes a universal length ℓ, with the implication L ≤ ℓ → introducing the requested range of lengths.",
+      "scope_and_credit": "The quantifier expands Vasilyev’s phrase “Is every large ℓ a cycle length” in §7, Question 7.2, p. 32. The neighboring classification and counting questions have separate scopes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "S may be empty or all of P. The source imposes no finiteness or density hypothesis and permits any vertex on a witnessing cycle as the start.",
+      "clause": "length-dependent-witnesses",
+      "conclusion": "A successful pair S and x realizes the requested length as the least positive return of x under T_S. The witness may vary with ℓ.",
+      "definitions": "The chosen S is an arbitrary subset of positive integers and T_S is its membership-controlled map. The starting point x is any positive point on the chosen cycle.",
+      "dependencies": "Proposition 2.3(a) identifies the cycles across all maps with simple directed cycles of G. The theorem’s extra condition for a single map to support multiple cycles is outside this witness obligation.",
+      "hypotheses": "The target explicitly requires S ⊆ P and x ∈ P. The quantifiers for both witnesses are within the scope of the same length ℓ.",
+      "nonvacuity": "At length 1 there is the pair S = ∅ and x = 1. At length 2 there is the pair S = {1} and x = 1. These show how the witness can vary.",
+      "quantifiers": "For each ℓ satisfying the threshold inequality the existential quantifiers choose a set S first and a positive starting point x for that map.",
+      "scope_and_credit": "The per-length witnesses formalize Vasilyev’s Question 7.2 for the full family in Definition 1.1. Question 7.3 specifies a single map with infinitely many cycles and a divergent orbit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The earlier positive indices form the empty range when ℓ = 1, so a fixed point has period 1. If ℓ is a nonminimal return, the earlier return disqualifies it.",
+      "clause": "least-positive-period",
+      "conclusion": "Equality at ℓ and inequality at every earlier positive k match the manuscript and select exactly simple cycles of length ℓ under Proposition 2.3(a).",
+      "definitions": "Least positive period means the first return to the starting point after at least one step. A closed orbit with that first return length has ℓ distinct vertices.",
+      "dependencies": "Determinism shows distinctness before the first return: if two earlier values at i < j < ℓ agree, iterating ℓ−j steps gives a return at ℓ−(j−i).",
+      "hypotheses": "The predicate x ∈ P and the threshold give a valid start and a positive ℓ. The inequality 0 < k expresses k ∈ P in the manuscript formula.",
+      "nonvacuity": "With S = ∅ and x = 1, D(1) = 1 gives an actual length-one cycle. The same fixed point has a return at 2 but fails the earlier-return requirement for length 2.",
+      "quantifiers": "For the chosen S, x and length ℓ, the target asserts a return at ℓ and excludes a return at every positive k smaller than ℓ.",
+      "scope_and_credit": "Vasilyev treats cycles as simple directed cycles in §§2.2–2.3 and asks about their lengths in Question 7.2. Writing a cycle from its least vertex is only a choice of representative.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fdbf8451875ccf1e5699fa66deca723e43ef341d398a515bc947e87f4e5123af",
+  "repository": "lean4human/L4H-20261210-133442-F01C-VasilyevEventualCycleLengthQuestion72",
+  "reviewer_operation": "site-review-NyxZG3W5nLSu64s5Ih4ltQ6SyV7GCLION5XxNl-uds0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the eventual-coverage clause of Vasilyev’s Question 7.2 on p. 32, with the full family and every length at or above a common threshold. The audit accounts for the positive domain, both rounded steps, set membership rule, ordered quantifiers and both conditions for a least positive return. Proposition 2.3(a) identifies the resulting witnesses with the source’s simple cycles. The classification and counting clauses ask for independent results and have their own locations in the same paragraph.",
+  "source_digest": "7feac064233aeaede22677e5fa9e1f63c04153349ba98a8d47a2a5fcac31ab8d",
+  "target_id": "proposition"
+}

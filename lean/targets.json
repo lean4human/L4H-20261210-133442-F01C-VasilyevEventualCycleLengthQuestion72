@@ -24,6 +24,30 @@
           "value": "定理 4.1(b)–(c) 蕴含可实现的周期长度无界，表 4.1 确定了长度至 30 的实现情况。本题问缺失的正整数长度是否只有有限多个。由命题 2.3(a)，这也等价于问上升–下降图是否对每个充分大的长度都有相应的简单有向环。"
         }
       },
+      "review": {
+        "boundary_cases": "Length equal to L is included. A fixed point is a simple cycle of length 1, and the comparison over earlier positive periods then has an empty range. Length 30 is missing by Table 4.1.",
+        "correspondence": {
+          "conclusion": "For each tested length there is a map and starting point with a return exactly at that least positive time.",
+          "correspondence": "Lean natural division implements the ceilings, and the steps preserve positivity. The return equality with all earlier positive returns excluded is equivalent to witnessing a simple directed cycle of the prescribed length.",
+          "definitions": "Use the positive integers from p. 1, both ceilings and the membership rule from Definition 1.1 on p. 2, and the cycle convention from §§2.2–2.3 on p. 7.",
+          "hypotheses": "The threshold is positive, S is any subset of the positive integers, the start is positive, and every length at least the threshold is tested.",
+          "reviewer": "site-review-NyxZG3W5nLSu64s5Ih4ltQ6SyV7GCLION5XxNl-uds0",
+          "scope": "The target covers the eventual-coverage clause. The length classification and the growth of the cycle count are separate questions in the same paragraph. Question 7.3 has its own target.",
+          "source_statement": "In §7, Question 7.2 on p. 32 of arXiv:2611.20344v2, the selected clause is “Is every large ℓ a cycle length”."
+        },
+        "dependencies": "Definition 1.1 and Proposition 2.3(a) supply the source interpretation. The Lean target uses Mathlib function iteration and natural-number arithmetic. Theorem 4.1 and Table 4.1 give partial background.",
+        "domains": "The manuscript domain P is the positive naturals. Lean uses ambient ℕ with positivity constraints on S and x and a positive threshold. The same step rule applies along the entire positive orbit.",
+        "evidence": {
+          "audit_sha256": "c977c97b5fc025e8dabf4bca6ee897c35bdbac8f27f9874b193e3b98c19387a8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fdbf8451875ccf1e5699fa66deca723e43ef341d398a515bc947e87f4e5123af"
+        },
+        "nonvacuity": "The range above any positive threshold is infinite and contains its endpoint. The cycles at 1 for S = ∅ and at 1, 2 for S = {1} give examples of the orbit predicate.",
+        "preparer": "site-publication-44ed4cb88e3f9e2f3714b6410c0c5a8b54ee5c75",
+        "reviewer": "site-review-NyxZG3W5nLSu64s5Ih4ltQ6SyV7GCLION5XxNl-uds0",
+        "source_sha256": "7feac064233aeaede22677e5fa9e1f63c04153349ba98a8d47a2a5fcac31ab8d",
+        "target_digest": "4e9f5c3b1b3361f6447f7e88095ccc163bc1da7c38702f5f4eddf31da37d5b5b"
+      },
       "source": {
         "authors": [
           "Oleg Vasilyev"
@@ -34,7 +58,7 @@
         "revision": "44ed4cb88e3f9e2f3714b6410c0c5a8b54ee5c75",
         "sha256": "7feac064233aeaede22677e5fa9e1f63c04153349ba98a8d47a2a5fcac31ab8d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4e9f5c3b1b3361f6447f7e88095ccc163bc1da7c38702f5f4eddf31da37d5b5b"
     }
   }

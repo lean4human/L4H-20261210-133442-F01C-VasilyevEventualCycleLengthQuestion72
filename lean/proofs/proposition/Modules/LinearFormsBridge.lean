@@ -1,4 +1,5 @@
 import Mathlib
+import LogEnclosure
 
 namespace FiniteInhomogeneous
 

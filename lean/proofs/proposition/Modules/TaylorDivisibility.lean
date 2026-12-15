@@ -1,4 +1,5 @@
 import DerivativeBridge
+import CoefficientBridge
 
 namespace EffectiveCauchy.TaylorDivisibility
 open scoped Polynomial BigOperators Topology

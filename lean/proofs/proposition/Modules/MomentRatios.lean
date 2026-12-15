@@ -1,4 +1,5 @@
 import Mathlib
+import CoarseCore
 
 /-! Integral positivity, log-convexity and exact seeds are explicit hypotheses.
 NOTE.md supplies their PAPER integral proof. This file proves the all-index

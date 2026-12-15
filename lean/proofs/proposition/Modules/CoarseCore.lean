@@ -1,4 +1,5 @@
 import Mathlib
+import ActualPartialFractions
 
 /-! Uniform coarse bounds for the three-factor Salikhov core.
 Only real polynomial/rational inequalities and numerical base comparisons are

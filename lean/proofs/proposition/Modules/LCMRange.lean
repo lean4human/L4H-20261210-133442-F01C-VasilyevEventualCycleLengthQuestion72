@@ -15,6 +15,7 @@ Mathematical declaration namespaces, theorem statements, and proof bodies are pr
 
 import Mathlib.Algebra.GCDMonoid.Finset
 import Mathlib.Order.Interval.Finset.Nat
+import ActualCore
 
 /-!
 # The denominator `lcm(1, ..., N)`

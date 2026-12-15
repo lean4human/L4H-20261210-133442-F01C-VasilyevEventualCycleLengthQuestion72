@@ -1,5 +1,6 @@
 import CoreSeeds
 import LCM296
+import Norm1258
 
 /-! Actual parity-start errors for the regularized 74/25 LCM clearing. -/
 namespace ActualSeed296

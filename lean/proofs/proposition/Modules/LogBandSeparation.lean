@@ -1,4 +1,5 @@
 import Mathlib
+import FiniteBandCertificate
 
 /-! An exact rational-approximant bridge for finite homogeneous log bounds.
 There is no assumed continued-fraction best-approximation theorem here.

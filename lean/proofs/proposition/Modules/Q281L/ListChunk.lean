@@ -1,3 +1,4 @@
+import Q281L.Assemble
 /-! A list-splitting lemma used to check long certificate tables in small `decide +kernel` pieces. -/
 
 namespace Q281L

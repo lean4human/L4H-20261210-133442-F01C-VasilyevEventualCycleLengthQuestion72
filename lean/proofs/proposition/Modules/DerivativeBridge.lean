@@ -1,4 +1,5 @@
 import ActualCore
+import ClearedGrowth
 
 namespace EffectiveCauchy.DerivativeBridge
 open scoped Polynomial BigOperators

@@ -1,4 +1,5 @@
 import ScaledCoefficients
+import ActualTruncation
 
 /-! Integer pole primitives from the canonical principal-coefficient formula.
 The actual partial-fraction and interval-integral identities remain separate. -/

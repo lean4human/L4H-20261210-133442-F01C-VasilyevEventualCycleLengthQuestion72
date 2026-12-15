@@ -37,19 +37,7 @@ theorem side_ok : chain.all (sideOK 726) = true := by decide +kernel
 
 theorem chain_length : chain.length = 194 := by decide +kernel
 
-theorem all_chunk {α : Type} (L : List α) (p : α → Bool) (a n : Nat) (h1 : ((L.drop a).take n).all p = true)
-    (h2 : (L.drop (a + n)).all p = true) : (L.drop a).all p = true := by
-  rw [← List.take_append_drop n (L.drop a), List.all_append, h1, List.drop_drop]
-  simpa using h2
-
-theorem chain_all_ok : chain.all pieceOK = true := by
-  have h4 : (chain.drop (147 + 47)).all pieceOK = true := by
-    rw [List.drop_eq_nil_of_le (by rw [chain_length]; decide)]; rfl
-  have h3 := all_chunk chain pieceOK 147 47 pieces_ok_3 h4
-  have h2 := all_chunk chain pieceOK 98 49 pieces_ok_2 h3
-  have h1 := all_chunk chain pieceOK 49 49 pieces_ok_1 h2
-  have h0 := all_chunk chain pieceOK 0 49 pieces_ok_0 h1
-  simpa using h0
+theorem chain_all_ok : chain.all pieceOK = true := chain_pieces_ok
 
 theorem grow_ratio (L e : Nat) (h : 2 ^ L * 3 ^ e < 3 ^ L) (l : Nat) (hl : L ≤ l) : 2 ^ l * 3 ^ e < 3 ^ l := by
   induction l with
